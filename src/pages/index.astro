@@ -15,6 +15,8 @@ const items = products
   .map((p) => ({
     title: p.data.title,
     description: p.data.description,
+    dimensions: p.data.dimensions,
+    framed: p.data.framed,
     cover: p.data.cover,
     slug: p.id,
     kind: p.data.category,

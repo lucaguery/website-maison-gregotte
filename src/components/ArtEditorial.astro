@@ -14,6 +14,8 @@ interface Item {
   price?: number;
   currency?: string;
   sold?: boolean;
+  dimensions?: string;
+  framed?: boolean;
 }
 
 interface Props {
@@ -80,7 +82,7 @@ const kindLabel = (kind: ArtKind) =>
             </h3>
           </div>
           <p class="mt-1.5 ml-8 text-[10px] uppercase tracking-[0.25em] text-earth/65">
-            {kindLabel(it.kind)}
+            {[kindLabel(it.kind), it.dimensions, it.framed && t(lang, 'art.framed')].filter(Boolean).join(' · ')}
           </p>
           <p class="mt-2 ml-8 text-sm text-earth/75 leading-relaxed line-clamp-2">
             {it.description}

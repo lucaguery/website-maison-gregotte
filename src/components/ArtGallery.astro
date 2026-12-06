@@ -71,17 +71,11 @@ const blocks = KINDS.map((kind) => {
         <span class="text-xs tracking-[0.25em] text-earth/50 tabular-nums">{pad(count)}</span>
       </h2>
 
-      <!-- Each row hangs from a shared picture rail -->
+      <!-- Continuous artwork grid -->
       <div class="art-gallery grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 items-start">
         {rows.map((row, r) => (
           <Fragment>
-            <div class:list={['art-rail col-span-full flex items-center gap-3', r > 0 && 'mt-6']}>
-              <span class="art-rail-label text-[10px] uppercase tracking-[0.25em] text-earth/55 tabular-nums">
-                {pad(r * PER_ROW + 1)} — {pad(r * PER_ROW + row.length)}
-              </span>
-              <span class="flex-1 h-px bg-sand/55"></span>
-              <span class="w-5 h-px bg-terracotta"></span>
-            </div>
+
 
             {row.map((it, j) => {
               const i = r * PER_ROW + j;
@@ -106,7 +100,7 @@ const blocks = KINDS.map((kind) => {
                     </h3>
                   </div>
                   <p class="mt-1.5 ml-8 text-[10px] uppercase tracking-[0.25em] text-earth/65">
-                    {[kindLabel(it.kind), it.dimensions, it.dimensions && it.framed && t(lang, 'art.framed')]
+                    {[kindLabel(it.kind), it.dimensions, it.framed && t(lang, 'art.framed')]
                       .filter(Boolean)
                       .join(' · ')}
                   </p>

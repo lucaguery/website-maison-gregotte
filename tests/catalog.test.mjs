@@ -24,14 +24,14 @@ for (const locale of ['', 'en/']) {
           'collage-mesa': 'oui oui baguette',
           'collage-clair-de-lune': 'une dernière cigarette',
           'collage-cordee': 'la cordée',
-          'collage-cortege': 'autoroute du soleil',
+          'collage-cortege': 'moonlights',
         };
         for (const [slug, title] of Object.entries(titles)) {
           const matches = articles.filter((article) => article.includes(`id="${slug}${locale ? '-en' : ''}"`));
           assert.equal(matches.length, 1, slug);
           assert.ok(matches[0].includes(title), title);
           if (slug === 'collage-a-sa-maniere') {
-            assert.match(matches[0], /200(?:\s|&nbsp;|&#160;)*€|€200/);
+            assert.match(matches[0], /350(?:\s|&nbsp;|&#160;)*€|€350/);
             assert.doesNotMatch(matches[0], />\s*(vendu|sold)\s*</i);
           } else {
             assert.match(matches[0], />\s*(vendu|sold)\s*</i);

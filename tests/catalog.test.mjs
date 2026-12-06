@@ -24,7 +24,7 @@ for (const locale of ['', 'en/']) {
           'collage-mesa': 'oui oui baguette',
           'collage-clair-de-lune': 'une dernière cigarette',
           'collage-cordee': 'la cordée',
-          'collage-cortege': 'autoroute de la lune',
+          'collage-cortege': 'moonlights',
         };
         for (const [slug, title] of Object.entries(titles)) {
           const matches = articles.filter((article) => article.includes(`id="${slug}${locale ? '-en' : ''}"`));

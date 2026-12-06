@@ -18,8 +18,9 @@ for (const locale of ['', 'en/']) {
       assert.doesNotMatch(html, /pastel-coton-cascade|pastel-tulipes|pastel-pavots\.|pastel-bouquet/);
       assert.doesNotMatch(html, /data-kind="pastel"|id="art-pastel"/);
       if (page) {
-        assert.equal(articles.length, 5);
+        assert.equal(articles.length, 6);
         const titles = {
+          'collage-flashing-lights': 'flashing lights',
           'collage-a-sa-maniere': 'à sa manière',
           'collage-mesa': 'oui oui baguette',
           'collage-clair-de-lune': 'une dernière cigarette',
@@ -32,6 +33,9 @@ for (const locale of ['', 'en/']) {
           assert.ok(matches[0].includes(title), title);
           if (slug === 'collage-a-sa-maniere') {
             assert.match(matches[0], /350(?:\s|&nbsp;|&#160;)*€|€350/);
+            assert.doesNotMatch(matches[0], />\s*(vendu|sold)\s*</i);
+          } else if (slug === 'collage-flashing-lights') {
+            assert.match(matches[0], /450(?:\s|&nbsp;|&#160;)*€|€450/);
             assert.doesNotMatch(matches[0], />\s*(vendu|sold)\s*</i);
           } else {
             assert.match(matches[0], />\s*(vendu|sold)\s*</i);

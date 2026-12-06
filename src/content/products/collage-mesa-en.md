@@ -1,13 +1,14 @@
 ---
 title: "oui oui baguette"
 lang: en
-description: "Paper collage, magazine cut-outs on a cream ground."
+description: "Handmade paper collage"
 category: collage
 sold: true
 date: 2026-08-20
 dimensions: "21 x 21 cm"
+framed: true
 cover: ../../assets/images/collage-mesa.jpg
 tags: ["collage", "paper", "moon"]
 ---
 
-A figure leaning over a red mesa, the moon set to the right like a full stop. The torn paper edges stay visible — they are part of the drawing.
+Handmade paper collage

@@ -24,6 +24,14 @@ const items = products
     date: p.data.date,
   }))
   .sort((a, b) => Number(a.sold) - Number(b.sold) || b.date.getTime() - a.date.getTime());
+
+// Keep à sa manière in the penultimate position among collages.
+const featuredIndex = items.findIndex((item) => item.title === 'à sa manière');
+if (featuredIndex >= 0) {
+  const [featured] = items.splice(featuredIndex, 1);
+  const collageCount = items.filter((item) => item.kind === 'collage').length;
+  items.splice(Math.max(0, collageCount - 1), 0, featured);
+}
 ---
 
 <BaseLayout title={`${t(lang, 'art.title')} — laura gregori`}>

@@ -28,6 +28,14 @@ const items = products
   // Collages lead, then unsold before sold, newest first.
   .sort((a, b) => Number(b.kind === 'collage') - Number(a.kind === 'collage') || Number(a.sold) - Number(b.sold) || b.date.getTime() - a.date.getTime());
 
+// Keep à sa manière in the penultimate position among collages.
+const featuredIndex = items.findIndex((item) => item.title === 'à sa manière');
+if (featuredIndex >= 0) {
+  const [featured] = items.splice(featuredIndex, 1);
+  const collageCount = items.filter((item) => item.kind === 'collage').length;
+  items.splice(Math.max(0, collageCount - 1), 0, featured);
+}
+
 const tagline = 'collages. works where colour, light and material take centre stage.';
 ---
 

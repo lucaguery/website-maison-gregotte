@@ -10,16 +10,15 @@ for (const locale of ['', 'en/']) {
       const articles = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
       assert.ok(articles.length > 0);
       for (const article of articles) {
-        if (/>\s*(vendu|sold)\s*</i.test(article)) {
-          assert.doesNotMatch(article, /€|\$|EUR|USD/, 'sold work still displays a price');
-        }
+        assert.doesNotMatch(article, /€|\$|EUR|USD/, 'work displays a price');
       }
       assert.doesNotMatch(html, /pastel-nuageuse-ii-|pastel-collection-bleue/);
       assert.doesNotMatch(html, /pastel-coton-cascade|pastel-tulipes|pastel-pavots\.|pastel-bouquet/);
       assert.doesNotMatch(html, /data-kind="pastel"|id="art-pastel"/);
       if (page) {
-        assert.equal(articles.length, 6);
+        assert.equal(articles.length, 7);
         const titles = {
+          'collage-desir-en-altitude': 'désir en altitude',
           'collage-flashing-lights': 'flashing lights',
           'collage-a-sa-maniere': 'à sa manière',
           'collage-mesa': 'oui oui baguette',
@@ -31,11 +30,7 @@ for (const locale of ['', 'en/']) {
           const matches = articles.filter((article) => article.includes(`id="${slug}${locale ? '-en' : ''}"`));
           assert.equal(matches.length, 1, slug);
           assert.ok(matches[0].includes(title), title);
-          if (slug === 'collage-a-sa-maniere') {
-            assert.match(matches[0], /350(?:\s|&nbsp;|&#160;)*€|€350/);
-            assert.doesNotMatch(matches[0], />\s*(vendu|sold)\s*</i);
-          } else if (slug === 'collage-flashing-lights') {
-            assert.match(matches[0], /450(?:\s|&nbsp;|&#160;)*€|€450/);
+          if (['collage-a-sa-maniere', 'collage-flashing-lights', 'collage-desir-en-altitude'].includes(slug)) {
             assert.doesNotMatch(matches[0], />\s*(vendu|sold)\s*</i);
           } else {
             assert.match(matches[0], />\s*(vendu|sold)\s*</i);

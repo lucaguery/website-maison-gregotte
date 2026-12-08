@@ -28,13 +28,6 @@ const { lang, items } = Astro.props;
 // One block per kind, collages first.
 const KINDS: ArtKind[] = ['collage', 'pastel', 'watercolor'];
 
-const formatPrice = (price: number, currency: string) =>
-  new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {
-    style: 'currency',
-    currency,
-    maximumFractionDigits: 0,
-  }).format(price);
-
 const kindLabel = (kind: ArtKind) => t(lang, `art.kind.${kind}` as const);
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -107,9 +100,8 @@ const blocks = KINDS.map((kind) => {
                   <p class="mt-2 ml-8 text-sm text-earth/75 max-w-md leading-relaxed">
                     {it.description}
                   </p>
-                  {(typeof it.price === 'number' || it.sold) && (
+                  {it.sold && (
                     <p class="mt-3 ml-8 flex items-center gap-3 text-sm text-ink tabular-nums">
-                      {!it.sold && typeof it.price === 'number' && it.currency && formatPrice(it.price, it.currency)}
                       {it.sold && (
                         <span class="text-[10px] uppercase tracking-[0.2em] text-terracotta border border-terracotta/40 px-1.5 py-0.5">
                           {t(lang, 'shop.sold')}

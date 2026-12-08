@@ -83,7 +83,7 @@ const blocks = KINDS.map((kind) => {
                     <Image
                       src={it.cover}
                       alt={it.title}
-                      width={900}
+                      width={700}
                       draggable="false"
                     />
                   </button>
@@ -120,7 +120,7 @@ const blocks = KINDS.map((kind) => {
   .artwork-zoom { cursor: zoom-in; width: 100%; }
   .artwork-dialog { position: fixed; inset: 0; margin: auto; max-width: 94vw; max-height: 94dvh; width: max-content; padding: 2.5rem 1rem 1rem; background: var(--color-cream); color: var(--color-ink); border: 0; overflow: auto; }
   .artwork-dialog::backdrop { background: rgb(31 26 20 / 85%); }
-  .artwork-dialog img { display: block; max-width: min(86vw, 900px); max-height: 75dvh; width: auto; height: auto; object-fit: contain; margin: auto; user-select: none; }
+  .artwork-dialog img { display: block; max-width: min(86vw, 700px); max-height: 75dvh; width: auto; height: auto; object-fit: contain; margin: auto; user-select: none; }
   .artwork-dialog figcaption { text-align: center; margin-top: 1rem; }
   .artwork-close { position: absolute; top: .25rem; right: .75rem; font-size: 1.8rem; cursor: pointer; }
 </style>

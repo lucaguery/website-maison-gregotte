@@ -425,7 +425,7 @@ body::before {
 .wordmark-animated .wordmark-dot {
   display: inline-block;
   opacity: 0;
-  color: #c92b3b;
+  color: #D9160A;
   transform: translateY(-0.45em) scale(1.8);
   transform-origin: center bottom;
   animation: wm-dot-strike 0.55s cubic-bezier(0.33, 0.8, 0.4, 1) 1.12s forwards;
@@ -440,21 +440,21 @@ body::before {
   0%   {                      /* typebar raised — period hovers above */
     opacity: 0;
     transform: translateY(-0.45em) scale(1.8);
-    color: #c92b3b;
+    color: #D9160A;
   }
   15%  {                      /* typebar descending */
     opacity: 1;
     transform: translateY(-0.2em) scale(1.7);
-    color: #c92b3b;
+    color: #D9160A;
   }
   40%  {                      /* impact — oversized, decisive */
     opacity: 1;
     transform: translateY(0) scale(1.6);
-    color: #c92b3b;
+    color: #D9160A;
   }
   60%  {                      /* recoil — paper compresses */
     transform: translateY(-0.04em) scale(0.82);
-    color: #c92b3b;
+    color: #D9160A;
   }
   80%  {                      /* settle-bounce */
     transform: translateY(0) scale(1.12);
@@ -463,19 +463,19 @@ body::before {
   100% {                      /* final mark */
     opacity: 1;
     transform: translateY(0) scale(1);
-    color: #c92b3b;
+    color: #D9160A;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wordmark-animated .wordmark-letter,
   .wordmark-animated .wordmark-dot {
-    color: #c92b3b;
+    color: #D9160A;
     opacity: 1;
     transform: none;
     animation: none;
   }
-  .wordmark-animated .wordmark-dot { color: #c92b3b; }
+  .wordmark-animated .wordmark-dot { color: #D9160A; }
 }
 
 /* When the hero title IS the animated wordmark, skip the block-level
@@ -484,4 +484,8 @@ body::before {
   opacity: 1;
   animation: none;
   transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-animated .wordmark-dot { color: #D9160A; }
 }

@@ -1,5 +1,5 @@
 ---
-title: "la cordée"
+title: "liaison dangereuse"
 lang: en
 description: "Handmade paper collage"
 category: collage

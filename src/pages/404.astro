@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — laura gregori">
+  <section class="px-6 py-section mx-auto max-w-3xl text-center">
+    <p class="text-sm tracking-widest text-earth mb-6">404</p>
+    <h1 class="text-4xl md:text-6xl font-serif text-ink leading-tight" id="missing-title">Cette page a probablement été découpée.</h1>
+    <a href="/" id="missing-home" class="inline-block mt-10 text-sm text-earth underline underline-offset-4 hover:text-ink transition-colors">Retour à l’accueil</a>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  if (/^\/en(?:\/|$)/.test(window.location.pathname)) {
+    document.documentElement.lang = 'en';
+    document.getElementById('missing-title').textContent = 'This page has probably been cut out.';
+    const home = document.getElementById('missing-home');
+    home.textContent = 'Back to home';
+    home.href = '/en/';
+  }
+</script>

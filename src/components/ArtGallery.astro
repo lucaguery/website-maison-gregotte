@@ -79,13 +79,14 @@ const blocks = KINDS.map((kind) => {
                   class="art-item flex flex-col"
                   data-kind={it.kind}
                 >
-                  <div class="art-frame">
+                  <button type="button" class="art-frame artwork-zoom" aria-label={`${lang === "fr" ? "Agrandir" : "Enlarge"} : ${it.title}`}>
                     <Image
                       src={it.cover}
                       alt={it.title}
                       width={900}
+                      draggable="false"
                     />
-                  </div>
+                  </button>
                   <div class="mt-5 grid grid-cols-[auto_1fr] items-baseline gap-x-3">
                     <span class="art-num text-xs text-earth/55 tabular-nums">{pad(i + 1)}</span>
                     <h3 class="text-base md:text-lg text-ink lowercase tracking-tight">
@@ -110,7 +111,43 @@ const blocks = KINDS.map((kind) => {
   ))}
 </section>
 
+<dialog class="artwork-dialog" aria-label={lang === "fr" ? "Œuvre agrandie" : "Enlarged artwork"}>
+  <button type="button" class="artwork-close" aria-label={lang === "fr" ? "Fermer" : "Close"} autofocus>×</button>
+  <figure><img alt="" draggable="false" /><figcaption></figcaption></figure>
+</dialog>
+
+<style>
+  .artwork-zoom { cursor: zoom-in; width: 100%; }
+  .artwork-dialog { position: fixed; inset: 0; margin: auto; max-width: 94vw; max-height: 94dvh; width: max-content; padding: 2.5rem 1rem 1rem; background: var(--color-cream); color: var(--color-ink); border: 0; overflow: auto; }
+  .artwork-dialog::backdrop { background: rgb(31 26 20 / 85%); }
+  .artwork-dialog img { display: block; max-width: min(86vw, 900px); max-height: 75dvh; width: auto; height: auto; object-fit: contain; margin: auto; user-select: none; }
+  .artwork-dialog figcaption { text-align: center; margin-top: 1rem; }
+  .artwork-close { position: absolute; top: .25rem; right: .75rem; font-size: 1.8rem; cursor: pointer; }
+</style>
+
 <script>
+  const dialog = document.querySelector<HTMLDialogElement>(".artwork-dialog");
+  if (dialog) {
+    const enlarged = dialog.querySelector("img")!;
+    const caption = dialog.querySelector("figcaption")!;
+    document.querySelectorAll<HTMLButtonElement>(".artwork-zoom").forEach(button => {
+      button.addEventListener("click", () => {
+        const source = button.querySelector("img");
+        if (!source) return;
+        enlarged.src = source.currentSrc || source.src;
+        enlarged.alt = source.alt;
+        caption.textContent = source.alt;
+        dialog.showModal();
+      });
+      button.addEventListener("contextmenu", event => event.preventDefault());
+      button.addEventListener("dragstart", event => event.preventDefault());
+    });
+    dialog.querySelector(".artwork-close")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    enlarged.addEventListener("contextmenu", event => event.preventDefault());
+    enlarged.addEventListener("dragstart", event => event.preventDefault());
+  }
+
   // If URL has hash, scroll smoothly to matching item on load
   if (window.location.hash) {
     requestAnimationFrame(() => {

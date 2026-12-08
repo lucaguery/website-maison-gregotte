@@ -353,8 +353,7 @@ body::before {
   line-height: 1;
 }
 
-/* The dot only wears terracotta during the typing animation — once struck,
-   and everywhere the wordmark sits static, it reads as plain ink. */
+/* The animated dot stays terracotta; static wordmarks remain ink. */
 .wordmark-dot {
   color: var(--color-ink);
   font-family: var(--font-display);
@@ -407,13 +406,13 @@ body::before {
 
    The period is the final flourish: it falls from above in
    terracotta (like a typebar swinging down), slams with a
-   scale overshoot, bounces back, and oxidizes to black. The
+   scale overshoot, bounces back, and stays terracotta. The
    one moment of drama — earned after the restrained typing.
 
    Design rules:
    - Letters: binary snap (opacity 0 → 1, no fade).
    - Letters: no color gradient (just ink).
-   - Period: big scale, translate from above, terracotta→ink,
+   - Period: big scale, translate from above, terracotta,
      elastic bounce. All drama concentrated here.
    ─────────────────────────────────────────────────────── */
 .wordmark-animated .wordmark-letter {
@@ -464,7 +463,7 @@ body::before {
   100% {                      /* final mark */
     opacity: 1;
     transform: translateY(0) scale(1);
-    color: var(--color-ink);
+    color: var(--color-terracotta);
   }
 }
 
@@ -476,6 +475,7 @@ body::before {
     transform: none;
     animation: none;
   }
+  .wordmark-animated .wordmark-dot { color: var(--color-terracotta); }
 }
 
 /* When the hero title IS the animated wordmark, skip the block-level

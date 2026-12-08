@@ -1,5 +1,5 @@
 ---
-title: "à sa manière"
+title: "l’art de déplaire"
 lang: fr
 description: "Collage papier réalisé à la main"
 price: 350

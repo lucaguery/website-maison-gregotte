@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { t } from '../../i18n/translations';
-import portraitImg from '../../assets/images/IMG_0372.jpeg';
+import portraitImg from '../../assets/images/IMG_9416.jpeg';
 
 const lang = 'en';
 ---
@@ -22,7 +22,7 @@ const lang = 'en';
         <Image
           src={portraitImg}
           alt="Laura Gregori"
-          width={700}
+          width={1400}
           class="portrait-image"
         />
       </div>
@@ -41,5 +41,5 @@ const lang = 'en';
 
 <style>
   .portrait-print { padding: 4px; background: #e8dcc5; border: 1px solid #bca88c; border-radius: 7px 5px 8px 4px; clip-path: polygon(0.5% 1%, 26% 0.3%, 53% 0.7%, 78% 0%, 99% 0.6%, 99.7% 27%, 99.3% 56%, 100% 79%, 99.2% 99%, 75% 99.6%, 49% 99.2%, 23% 100%, 0.6% 99.2%, 0% 72%, 0.5% 46%, 0% 21%); overflow: hidden; }
-  .portrait-image { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: 8% 50%; border-radius: 4px 3px 5px 3px; transform: scale(1.055); }
+  .portrait-image { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: 25% 40%; border-radius: 4px 3px 5px 3px; transform: scale(1.16); transform-origin: 40% 40%; }
 </style>

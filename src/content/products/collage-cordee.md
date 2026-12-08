@@ -1,5 +1,5 @@
 ---
-title: "liaison dangereuse"
+title: "liaisons dangereuses"
 lang: fr
 description: "Collage papier réalisé à la main"
 category: collage

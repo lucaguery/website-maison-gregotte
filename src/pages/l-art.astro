@@ -25,6 +25,14 @@ const items = products
   }))
   .sort((a, b) => Number(a.sold) - Number(b.sold) || b.date.getTime() - a.date.getTime());
 
+// Place à sa manière immediately after oui oui baguette.
+const mannerIndex = items.findIndex((item) => /^collage-a-sa-maniere(?:-en)?$/.test(item.slug));
+if (mannerIndex !== -1) {
+  const [manner] = items.splice(mannerIndex, 1);
+  const baguetteIndex = items.findIndex((item) => /^collage-mesa(?:-en)?$/.test(item.slug));
+  items.splice(baguetteIndex === -1 ? mannerIndex : baguetteIndex + 1, 0, manner);
+}
+
 ---
 
 <BaseLayout title={`${t(lang, 'art.title')} — laura gregori`}>

@@ -20,7 +20,7 @@ for (const locale of ['', 'en/']) {
         const titles = {
           'collage-desir-en-altitude': 'désir en altitude',
           'collage-flashing-lights': 'flashing lights',
-          'collage-a-sa-maniere': 'à sa manière',
+          'collage-a-sa-maniere': 'l’art de déplaire',
           'collage-mesa': 'oui oui baguette',
           'collage-clair-de-lune': 'une dernière cigarette',
           'collage-cordee': 'liaison dangereuse',

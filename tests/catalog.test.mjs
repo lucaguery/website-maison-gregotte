@@ -23,7 +23,7 @@ for (const locale of ['', 'en/']) {
           'collage-a-sa-maniere': 'l’art de déplaire',
           'collage-mesa': 'oui oui baguette',
           'collage-clair-de-lune': 'une dernière cigarette',
-          'collage-cordee': 'liaison dangereuse',
+          'collage-cordee': 'liaisons dangereuses',
           'collage-cortege': 'moonlights',
         };
         for (const [slug, title] of Object.entries(titles)) {

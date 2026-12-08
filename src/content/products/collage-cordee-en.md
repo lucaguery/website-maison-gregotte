@@ -1,5 +1,5 @@
 ---
-title: "liaison dangereuse"
+title: "liaisons dangereuses"
 lang: en
 description: "Handmade paper collage"
 category: collage

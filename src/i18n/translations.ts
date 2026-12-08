@@ -25,7 +25,7 @@ export const translations = {
     'art.kind.pastel': 'pastel à l\'huile',
     'art.kind.watercolor': 'aquarelle',
     'art.kind.collage': 'collage',
-    'art.framed': 'encadrée',
+    'art.framed': 'encadré',
     'shop.addToCart': 'Ajouter au panier',
     'shop.sold': 'vendu',
     'shop.all': 'Tout',

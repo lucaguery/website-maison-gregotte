@@ -50,13 +50,16 @@ const isWordmarkTitle = title === 'laura gregori';
 
     <!-- RIGHT: Image — rests on the bottom edge of the viewport -->
     <div class="hero-image-wrap order-1 md:order-2">
-      <div class="hero-artframe md:w-fit md:ml-auto">
+      <div class="hero-artframe w-full">
         <div class="hero-artframe-inner">
           <Image
             src={heroImage}
             alt=""
             width={1400}
-            class="hero-image w-full h-auto md:w-auto md:max-w-full lg:max-h-[calc(100svh-73px-7rem)]"
+            height={875}
+            fit="cover"
+            position="center"
+            class="hero-image w-full aspect-[8/5] object-cover object-center"
             loading="eager"
           />
         </div>

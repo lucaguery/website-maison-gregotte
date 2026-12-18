@@ -31,7 +31,7 @@ const otherLang = lang === 'fr' ? 'en' : 'fr';
       {languages[otherLang]}
     </a>
 
-    <div class="order-3 w-full md:order-none md:w-auto flex items-center justify-center md:justify-start gap-6 md:gap-8">
+    <div data-section-nav class="order-3 w-full md:order-none md:w-auto flex items-center justify-center md:justify-start gap-6 md:gap-8">
       {navItems.map((item) => (
         <a
           href={getLocalizedPath(item.path, lang)}
@@ -47,3 +47,51 @@ const otherLang = lang === 'fr' ? 'en' : 'fr';
 <style>
   .wordmark-link :global(.wordmark-dot) { color: #D9160A; }
 </style>
+
+
+<script>
+  const sectionNav = document.querySelector<HTMLElement>('[data-section-nav]');
+  const mobile = window.matchMedia('(max-width: 767px)');
+  const links = Array.from(sectionNav?.querySelectorAll<HTMLAnchorElement>('a') ?? []);
+  const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
+  const current = links.findIndex((link) => normalize(link.pathname) === normalize(location.pathname));
+  const contactForm = document.querySelector('main form');
+  let formEdited = false;
+  let start: { id: number; x: number; y: number; scrollY: number } | null = null;
+
+  if (current !== -1) {
+    contactForm?.addEventListener('input', () => { formEdited = true; });
+    contactForm?.addEventListener('change', () => { formEdited = true; });
+
+    document.addEventListener('touchstart', (event) => {
+      start = null;
+      if (!mobile.matches || event.touches.length !== 1 || formEdited ||
+          document.querySelector('dialog[open]') || (window.visualViewport?.scale ?? 1) > 1.01) return;
+
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest('main, [data-section-nav]') ||
+          target.closest('a, button, form, input, select, textarea, label, [contenteditable], [role="button"], [role="slider"], iframe, video')) return;
+
+      const finger = event.touches[0];
+      // Leave iOS's back/forward edge gestures to the browser.
+      if (finger.clientX < 32 || finger.clientX > document.documentElement.clientWidth - 32) return;
+      start = { id: finger.identifier, x: finger.clientX, y: finger.clientY, scrollY: window.scrollY };
+    }, { passive: true });
+
+    document.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+
+    document.addEventListener('touchend', (event) => {
+      const origin = start;
+      start = null;
+      if (!origin || !mobile.matches || event.touches.length !== 0 || formEdited ||
+          document.querySelector('dialog[open]') || Math.abs(window.scrollY - origin.scrollY) > 12) return;
+      const finger = Array.from(event.changedTouches).find((touch) => touch.identifier === origin.id);
+      if (!finger) return;
+      const dx = finger.clientX - origin.x;
+      const dy = finger.clientY - origin.y;
+      if (Math.abs(dx) < 70 || Math.abs(dx) <= Math.abs(dy) * 1.6) return;
+      const adjacent = links[current + (dx < 0 ? 1 : -1)];
+      if (adjacent) location.assign(adjacent.href);
+    }, { passive: true });
+  }
+</script>
